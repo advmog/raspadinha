@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Raspadinha Monkey — Entrar / Registrar</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <h1>🐒 Raspadinha Monkey</h1>
+    <% if (error) { %><div class="alert error"><%= error %></div><% } %>
+    <div class="tabs">
+      <button id="tab-login" class="tab active">Entrar</button>
+      <button id="tab-register" class="tab">Registrar</button>
+    </div>
+
+    <form id="form-login" class="form" action="/login" method="POST">
+      <input name="username" placeholder="Usuário" required />
+      <input name="password" type="password" placeholder="Senha" required />
+      <button type="submit" class="btn">Entrar</button>
+    </form>
+
+    <form id="form-register" class="form hidden" action="/register" method="POST">
+      <input name="username" placeholder="Novo usuário" required />
+      <input name="password" type="password" placeholder="Crie uma senha" required />
+      <button type="submit" class="btn">Registrar</button>
+    </form>
+  </div>
+
+<script>
+const tabLogin = document.getElementById('tab-login');
+const tabRegister = document.getElementById('tab-register');
+const formLogin = document.getElementById('form-login');
+const formRegister = document.getElementById('form-register');
+tabLogin.onclick = () => { tabLogin.classList.add('active'); tabRegister.classList.remove('active'); formLogin.classList.remove('hidden'); formRegister.classList.add('hidden'); };
+tabRegister.onclick = () => { tabRegister.classList.add('active'); tabLogin.classList.remove('active'); formRegister.classList.remove('hidden'); formLogin.classList.add('hidden'); };
+</script>
+</body>
+</html>

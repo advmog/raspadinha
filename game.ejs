@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Jogo</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="app-page">
+  <header class="topbar">
+    <div class="brand">🐒 Raspadinha Monkey</div>
+    <div class="hamburger" id="hamb"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+    <nav id="menu" class="menu hidden">
+      <a href="/dashboard">Início</a>
+      <a href="/dashboard#deposit">Depositar</a>
+      <a href="/dashboard#withdraw">Sacar</a>
+      <a href="/game">Jogar</a>
+      <form action="/logout" method="POST"><button class="btn-ghost">Sair</button></form>
+    </nav>
+    <div class="user"> <b><%= username %></b> • R$ <span id="saldo"><%= saldo.toFixed(2) %></span></div>
+  </header>
+
+  <main class="main">
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>Raspadinha 3×3</h2>
+        <a class="btn-ghost" href="/dashboard">Voltar</a>
+      </div>
+      <div class="controls">
+        <button id="btn-new" class="btn">Nova Raspadinha (R$2)</button>
+        <button id="btn-reveal" class="btn-ghost">Revelar Todos</button>
+      </div>
+      <div id="grid" class="grid-3x3"></div>
+      <div id="message" class="message"></div>
+    </section>
+  </main>
+
+<script src="/js/game.js"></script>
+<script>
+document.getElementById('hamb').addEventListener('click', ()=>{ document.getElementById('menu').classList.toggle('hidden'); });
+</script>
+</body>
+</html>

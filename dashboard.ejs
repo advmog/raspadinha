@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Dashboard</title><link rel="stylesheet" href="/css/style.css"></head>
+<body class="app-page">
+  <header class="topbar">
+    <div class="brand">🐒 Raspadinha Monkey</div>
+    <div class="hamburger" id="hamb"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+    <nav id="menu" class="menu hidden">
+      <a href="/dashboard">Início</a>
+      <a href="#deposit">Depositar</a>
+      <a href="#withdraw">Sacar</a>
+      <a href="/game">Jogar</a>
+      <form action="/logout" method="POST"><button class="btn-ghost">Sair</button></form>
+    </nav>
+    <div class="user"> <b><%= username %></b> • R$ <%= saldo.toFixed(2) %></div>
+  </header>
+
+  <main class="main">
+    <section class="card" id="deposit">
+      <h2>Depositar</h2>
+      <% if (msg) { %><div class="alert"><%= msg %></div><% } %>
+      <form action="/deposit" method="POST" class="row">
+        <input name="valor" placeholder="Valor para depositar (ex: 10)" required />
+        <button class="btn">Depositar</button>
+      </form>
+    </section>
+
+    <section class="card" id="withdraw">
+      <h2>Sacar</h2>
+      <form action="/withdraw" method="POST" class="row">
+        <input name="valor" placeholder="Valor para sacar (ex: 5)" required />
+        <button class="btn">Sacar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Jogo</h2>
+      <p>Cada raspadinha custa <b>R$2,00</b></p>
+      <a class="btn" href="/game">Ir para o Jogo</a>
+    </section>
+  </main>
+
+<script>
+document.getElementById('hamb').addEventListener('click', ()=>{
+  document.getElementById('menu').classList.toggle('hidden');
+});
+</script>
+</body>
+</html>
